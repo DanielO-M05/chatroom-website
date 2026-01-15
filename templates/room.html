@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block script %}<script type="text/javascript" src="{{ url_for('static', filename='script.js') }}"></script>{% endblock %}
+{% block title %}Room {{chatroom.room_id}}{% endblock %}
+{% block body %}
+    <br/> <br/>      
+    <p> Welcome to chatroom {{chatroom.room_id}}</p>
+    <br/><br/><br/>
+    <ul id="theList">
+        {% for message in chatroom.messages %}
+            <li>
+                {{message}}
+            </li>
+        {% endfor %}
+    </ul>
+    <form action="" method="post" autocomplete="off">
+        <div class="actions">
+            <label for="message">Type a message </label>
+            <input id="item" type="text" name="message" id="message" required />
+            <input type="hidden" id="room_id" value={{chatroom.room_id}}>
+            <input type="hidden" id="timestamp" name="lastPolledTime">
+            <input id="theButton" type="submit" value="Post">
+        </div>
+    </form>
+    <br/><br/>
+    <a href="{{ url_for('home') }}">Click here to return home.</a>
+{% endblock %}

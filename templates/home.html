@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block title %}Home{% endblock %}
+{% block body %}
+  <br/> <br/>      
+    <p> Join a chatroom: </p>
+    <ul>
+        {% if chatrooms and chatrooms|length > 0 %}
+            {% for chatroom in chatrooms %}
+            <li>               
+                <a href="{{ url_for('room_with_id', room_id=chatroom.room_id) }}">{{chatroom}}</a>
+                <div style="display:inline-block">
+                {% if g.user.user_id == chatroom.user_id %}
+                <form action="{{ url_for('home') }}" method="post" autocomplete="off">
+                    <input type="hidden" name="room_id" value={{chatroom.room_id}}>
+                    <input class="delete" type="submit" value="Delete"></input>
+                </form>
+                </div>
+
+                {% endif %}
+            </li>
+            </br>
+
+            {% endfor %}
+        {% else %}
+            <li>
+                No chatrooms here lol
+            </li>
+        {% endif %}
+    </ul>
+    <a href="{{ url_for('room') }}">Or create a chatroom!</a>
+{% endblock %}
